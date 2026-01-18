@@ -1,0 +1,20 @@
+# Example: Dataset configuration for YOLO training
+# Copy this to your dataset directory and modify paths
+
+# Dataset root path (absolute path)
+path: /path/to/your/dataset
+
+# Relative paths to image directories
+train: train/images
+val: val/images
+test: test/images  # optional
+
+# Class names (must match annotation labels)
+names:
+  0: player
+  1: goalkeeper
+  2: referee
+  3: ball
+
+# Number of classes
+nc: 4

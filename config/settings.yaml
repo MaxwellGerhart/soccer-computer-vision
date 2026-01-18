@@ -1,0 +1,82 @@
+# Soccer Computer Vision - Configuration Settings
+
+# Model Configuration
+model:
+  # YOLO model to use: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  # or yolo11n, yolo11s, yolo11m, yolo11l, yolo11x
+  name: "yolov8m"
+  # Confidence threshold for detections
+  confidence: 0.5
+  # IOU threshold for NMS
+  iou_threshold: 0.45
+  # Device: 'cuda', 'cpu', or specific GPU like 'cuda:0'
+  device: "cuda"
+  # Input image size
+  img_size: 1280
+
+# Detection Classes (COCO dataset IDs)
+detection:
+  # COCO class IDs for sports detection
+  person_class_id: 0
+  sports_ball_class_id: 32
+  # Custom classes after fine-tuning
+  custom_classes:
+    - player
+    - goalkeeper
+    - referee
+    - ball
+
+# Training Configuration
+training:
+  # Dataset paths
+  data_yaml: "data/dataset.yaml"
+  # Training epochs
+  epochs: 100
+  # Batch size
+  batch_size: 16
+  # Learning rate
+  lr0: 0.01
+  # Image size for training
+  img_size: 640
+  # Patience for early stopping
+  patience: 50
+  # Save period
+  save_period: 10
+  # Workers for data loading
+  workers: 8
+  # Resume training from checkpoint
+  resume: false
+  # Pretrained weights
+  pretrained: true
+
+# Inference Configuration
+inference:
+  # Batch size for video processing
+  batch_size: 8
+  # Save annotated output
+  save_output: true
+  # Show live preview
+  show_preview: false
+  # Output video codec
+  codec: "mp4v"
+  # Output directory
+  output_dir: "outputs"
+
+# Data Paths
+paths:
+  # Raw video/image input
+  input_dir: "data/raw"
+  # Processed data
+  processed_dir: "data/processed"
+  # Annotations
+  annotations_dir: "data/annotations"
+  # Model weights
+  weights_dir: "weights"
+  # Results output
+  output_dir: "outputs"
+
+# Logging
+logging:
+  level: "INFO"
+  save_logs: true
+  log_dir: "logs"
